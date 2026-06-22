@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>开元棋牌 · 稳定入口与平台概览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f4f7;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2.5rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* 主视觉卡片 (hero) */
+        .hero-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.02);
+            padding: 2.8rem 2.5rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .hero-card h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #0f172a;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-card .subhead {
+            font-size: 1.2rem;
+            color: #475569;
+            max-width: 720px;
+            margin: 0.6rem auto 1.2rem auto;
+            line-height: 1.7;
+        }
+
+        .hero-card .tagline {
+            display: inline-block;
+            background: #eef2f6;
+            padding: 0.4rem 1.6rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            color: #1e293b;
+            border: 1px solid #dce2eb;
+            margin-top: 0.2rem;
+        }
+
+        /* 网格卡片区域 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.03);
+            padding: 1.8rem 1.8rem 2rem 1.8rem;
+            transition: box-shadow 0.15s ease, transform 0.1s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.02);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f172a;
+            border-left: 4px solid #94a3b8;
+            padding-left: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p, .card li {
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.6rem 0 0.2rem 0;
+        }
+
+        .card ul li {
+            padding: 0.35rem 0 0.35rem 1.1rem;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #94a3b8;
+        }
+
+        .card-standout {
+            border-left: 4px solid #94a3b8;
+        }
+
+        /* 第三个卡片占两列 (适合人群 + 补充) */
+        .card-full {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            padding: 1.8rem 2rem;
+        }
+
+        .card-full .col {
+            flex: 1 1 200px;
+        }
+
+        .card-full .col h3 {
+            border-left: 4px solid #94a3b8;
+            padding-left: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-full .col p, .card-full .col li {
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .card-full .col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.4rem 0;
+        }
+
+        .card-full .col ul li {
+            padding: 0.25rem 0 0.25rem 1.2rem;
+            position: relative;
+        }
+
+        .card-full .col ul li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        /* 自然链接段落 */
+        .link-section {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .link-section p {
+            font-size: 1rem;
+            color: #1e293b;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .link-section a {
+            color: #1e293b;
+            text-decoration: underline;
+            text-decoration-color: #94a3b8;
+            text-underline-offset: 4px;
+            font-weight: 500;
+            transition: color 0.15s, text-decoration-color 0.15s;
+        }
+
+        .link-section a:hover {
+            color: #0f172a;
+            text-decoration-color: #0f172a;
+        }
+
+        /* FAQ 摘要 (折叠风格) */
+        .faq-summary {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            padding: 1.8rem 2.2rem 2.2rem 2.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f172a;
+            border-left: 4px solid #94a3b8;
+            padding-left: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #edf2f7;
+            padding: 0.9rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            color: #0f172a;
+            display: block;
+            margin-bottom: 0.2rem;
+            font-size: 0.98rem;
+        }
+
+        .faq-a {
+            color: #475569;
+            font-size: 0.93rem;
+            margin-top: 0.1rem;
+            padding-left: 0.2rem;
+        }
+
+        .faq-a a {
+            color: #1e293b;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #94a3b8;
+        }
+
+        .faq-a a:hover {
+            text-decoration-color: #0f172a;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+
+            .hero-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-card h1 {
+                font-size: 2rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .card-full {
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.6rem 1.5rem;
+            }
+
+            .link-section {
+                padding: 1.6rem 1.2rem;
+            }
+
+            .faq-summary {
+                padding: 1.5rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-card h1 {
+                font-size: 1.8rem;
+            }
+            .card h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 主视觉卡片 hero -->
+    <div class="hero-card">
+        <h1>开元棋牌</h1>
+        <div class="subhead">
+            整合棋牌与休闲娱乐的稳定入口 · 多场景适配，页面简洁直观
+        </div>
+        <div class="tagline">信息卡片式导览 · 快速了解平台用途与定位</div>
+    </div>
+
+    <!-- 双卡片：主视觉 + 用途卡片 (2列) -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>平台定位</h3>
+            <p><strong>开元棋牌</strong> 是一个以棋牌类内容为核心的线上平台，页面结构清晰，入口稳定，适合日常浏览与信息查阅。平台围绕棋牌主题提供内容索引与功能引导，不涉及复杂层级，方便新用户快速建立认知。</p>
+            <p style="margin-top: 0.5rem;">页面采用轻量设计，减少冗余跳转，将主要模块集中展示，提升浏览效率。</p>
+        </div>
+        <div class="card">
+            <h3>用途概览</h3>
+            <ul>
+                <li>棋牌资讯与主题内容聚合</li>
+                <li>稳定入口，适合长期收藏与使用</li>
+                <li>信息展示为主，界面克制不浮夸</li>
+                <li>支持多设备自适应浏览</li>
+                <li>无强制弹窗或诱导式交互</li>
+            </ul>
+            <p style="margin-top: 0.6rem; font-size: 0.92rem;">上述用途均基于页面现有结构，不含未上线或承诺性功能。</p>
+        </div>
+    </div>
+
+    <!-- 适合人群 + 场景 合并卡片 (跨列) -->
+    <div class="card card-full">
+        <div class="col">
+            <h3>适合人群</h3>
+            <ul>
+                <li>棋牌文化爱好者，希望获得稳定信息入口</li>
+                <li>习惯简洁界面的用户，偏好低干扰浏览</li>
+                <li>需要快速了解平台定位的新访客</li>
+                <li>长期收藏常用页面的数字用户</li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3>典型场景</h3>
+            <ul>
+                <li>通过浏览器直接访问，无需注册即可浏览主要内容</li>
+                <li>作为棋牌主题的固定书签，日常查阅</li>
+                <li>在移动端或桌面端获得一致的卡片式体验</li>
+                <li>作为参考页面，了解棋牌类平台的常见信息架构</li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3>页面特点</h3>
+            <ul>
+                <li>浅灰背景 + 细边框 + 柔和阴影</li>
+                <li>分区卡片式布局，信息密度适中</li>
+                <li>无夸张文案或诱导性指引</li>
+                <li>自然链接嵌入句子，不破坏阅读流</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 自然链接段落 (嵌入 a 标签) -->
+    <div class="link-section">
+        <p>
+            想要直接访问平台主页？您可以在浏览器地址栏输入 <strong>webs-kaiyuan.com</strong>，或点击此处：
+            <a href="https://webs-kaiyuan.com">开元棋牌</a>。
+            网站保持稳定运营，页面内容定期更新，适合作为棋牌主题的常规入口。
+            建议将链接添加至书签，以便后续快速返回。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要 (包含另一个链接) -->
+    <div class="faq-summary">
+        <h2>常见问题摘要</h2>
+        <div class="faq-item">
+            <span class="faq-q">开元棋牌 主要提供什么内容？</span>
+            <span class="faq-a">平台以棋牌类信息展示为主，包含主题介绍、用途说明与稳定入口，不涉及游戏或博彩功能。内容定位为信息卡片式引导页。</span>
+        </div>
+        <div class="faq-item">
+            <span class="faq-q">页面是否需要登录或注册？</span>
+            <span class="faq-a">不需要。当前页面为公开介绍页，所有内容可直接浏览。平台主页 <a href="https://webs-kaiyuan.com">开元棋牌</a> 同样以信息展示为核心，无强制注册环节。</span>
+        </div>
+        <div class="faq-item">
+            <span class="faq-q">适合移动端访问吗？</span>
+            <span class="faq-a">是的。页面采用响应式设计，卡片在手机和平板设备上自动调整为单列或优化排版，阅读体验一致。</span>
+        </div>
+        <div class="faq-item">
+            <span class="faq-q">如何获取更多帮助？</span>
+            <span class="faq-a">您可以直接通过页面提供的链接访问 <a href="https://webs-kaiyuan.com">开元棋牌</a> 了解详情，或参考网站内其他说明板块。</span>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        <span>信息卡片式导览 · 稳定入口与页面说明 · 简洁专业</span>
+    </div>
+
+</div>
+</body>
+</html>
